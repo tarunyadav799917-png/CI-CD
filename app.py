@@ -1,6 +1,3 @@
-#
-#!/usr/bin/env python3
-
 import subprocess
 import sys
 from pathlib import Path
@@ -15,23 +12,16 @@ def run_linting():
             [sys.executable, "-m", "flake8", "--version"],
             check=True,
             capture_output=True,
-            text=True
+            text=True,
         )
     except subprocess.CalledProcessError:
         print("Installing Flake8...")
         subprocess.run(
-            [sys.executable, "-m", "pip", "install", "flake8"],
-            check=True
+            [sys.executable, "-m", "pip", "install", "flake8"], check=True
         )
 
     # Find Python files, excluding virtual environments and Git folders
-    excluded_dirs = {
-        ".git",
-        ".venv",
-        "venv",
-        "__pycache__",
-        "site-packages"
-    }
+    excluded_dirs = {".git", ".venv", "venv", "__pycache__", "site-packages"}
 
     python_files = [
         str(file)
@@ -47,13 +37,8 @@ def run_linting():
 
     # Run Flake8
     result = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "flake8",
-            "--max-line-length=120",
-            *python_files
-        ]
+        [sys.executable, "-m", "flake8", "--max-line-length=120", *python_files],
+        check=False,
     )
 
     if result.returncode == 0:
