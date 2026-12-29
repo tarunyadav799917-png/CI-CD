@@ -59,7 +59,7 @@ def run_linting():
     if result.returncode == 0:
         print("Linting successful! No issues found.")
     else:
-        print("Linting failed! Please fix the reported issues.")
+        print("Linting failed!! Please fix the reported issues.")
 
     return result.returncode
 
