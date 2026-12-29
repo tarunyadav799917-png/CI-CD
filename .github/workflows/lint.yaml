@@ -1,0 +1,22 @@
+name: Linting the code
+
+on:
+  push:
+    paths: "**.py"
+
+jobs:
+  code:
+   runs-on: ubuntu-latest
+   steps:
+     - name: Checkout the Code
+       uses: actions/checkout@v7
+
+     - name: Scan repo with kube-linter
+       uses: sunnysid3up/python-linter@master
+       with:
+          source: "."
+       
+     
+     
+    
+  
