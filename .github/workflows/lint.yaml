@@ -9,19 +9,20 @@ on:
 jobs:
   code:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout the Code
         uses: actions/checkout@v4
 
   ruff_check:
     runs-on: ubuntu-latest
+    needs: code
     steps:
       - uses: actions/checkout@v4
       - name: ruff check
         uses: astral-sh/ruff-action@v1
   ruff_format:
     runs-on: ubuntu-latest
+    needs: ruff_check
     steps:
       - uses: actions/checkout@v4
       - name: ruff format
