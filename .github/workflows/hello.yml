@@ -1,0 +1,19 @@
+name: Hello
+
+on: 
+  workflow_dispatch: 
+
+jobs:
+  say-hello:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Say hello to everyone
+          run:  echo "Hello Dosto"
+        - name: "It running"
+          run: echo "Hello Printing"
+  say-nice:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Say Nice to evryOne
+          run: echo "Nice everyOne"
+   
