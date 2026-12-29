@@ -11,6 +11,9 @@ jobs:
      - name: Checkout the Code
        uses: actions/checkout@v7
 
+     - name: Black formatting
+       uses: lgeiger/black-action@master 
+
      - name: Scan repo with kube-linter
        uses: sunnysid3up/python-linter@master
        with:
