@@ -1,25 +1,26 @@
+
 name: Linting the code
 
 on:
   push:
-    paths: "**.py"
+    paths:
+      - "**.py"
 
 jobs:
   code:
-   runs-on: ubuntu-latest
-   steps:
-     - name: Checkout the Code
-       uses: actions/checkout@v7
+    runs-on: ubuntu-latest
 
-     - name: Black formatting
-       uses: lgeiger/black-action@master 
+    steps:
+      - name: Checkout the Code
+        uses: actions/checkout@v4
 
-     - name: Scan repo with kube-linter
-       uses: sunnysid3up/python-linter@master
-       with:
+      - name: Black formatting
+        uses: psf/black@stable
+        with:
+          options: "--check --diff"
+          src: "."
+
+      - name: Scan repo with Python Linter
+        uses: sunnysid3up/python-linter@master
+        with:
           source: "."
-       
-     
-     
-    
-  
