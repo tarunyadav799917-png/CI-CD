@@ -28,4 +28,16 @@ jobs:
           dockerfile: MyDockerfile
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Execute remote SSH commands using SSH key
+        uses: appleboy/ssh-action@v1
+        with:
+         host: ${{ secrets.HOST }}
+         username: ${{ secrets.USERNAME }}
+         key: ${{ secrets.KEY }}
+         port: ${{ secrets.PORT }}
+         script: |
+          docker pull tauua/demo_image:${{ github.sha }}
+          docker run -d --name flask-app --restart unless-stopped -p 80:5000 tauua/demo_image:${{ github.sha }}
+
   
